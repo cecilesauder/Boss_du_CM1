@@ -70,8 +70,9 @@ function switchMathsSubView(view) {
   } else if (view === 'fractions') {
     document.getElementById('maths-fractions').classList.remove('hidden');
     document.getElementById('tab-frac').className = 'flex-1 py-2 rounded-xl font-bold text-sm bg-amber-500 text-white transition';
-    initFractionScore();
-    generateFractionQuestion();
+    // Le nouveau parcours possède son propre menu progressif et initialise
+    // une seule fois ses niveaux à l’ouverture de l’onglet.
+    fractionAdventureInit();
   } else {
     document.getElementById('maths-geometry').classList.remove('hidden');
     document.getElementById('tab-geo').className = 'flex-1 py-2 rounded-xl font-bold text-sm bg-indigo-500 text-white transition';

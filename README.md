@@ -4,6 +4,8 @@ Jeu web de révision pour les élèves de CM1 : tables de multiplication, fracti
 
 > 🎮 **[Accéder directement au jeu →](https://cecilesauder.github.io/Boss_du_CM1/)**
 
+![Tests CI](https://github.com/cecilesauder/Boss_du_CM1/actions/workflows/ci.yml/badge.svg)
+
 ## Jouer
 
 Le jeu est publié sur [GitHub Pages](https://cecilesauder.github.io/Boss_du_CM1/).
@@ -20,10 +22,12 @@ Le jeu est publié sur [GitHub Pages](https://cecilesauder.github.io/Boss_du_CM1
 | `js/data/poesies.js` + `js/poesie.js` | Poésies à apprendre : puzzle de vers, texte à trous, karaoké pas-à-pas et questions de compréhension. |
 | `js/data/lessons.js` + `js/data/lessons-questions.js` | Leçons de grammaire, conjugaison et lexique avec 10 questions par notion. |
 | `js/multiplication.js` | Quiz des tables, sélection de plusieurs tables, progression et réactions spéciales 6 × 7. |
+| `js/fractions.js` | Parcours progressif Fractions & Décimaux fourni dans le projet : six niveaux, QCM, droite graduée, saisie, aide-mémoire et bilans. |
 | `assets/gifs/table-6-7.gif` | GIF de récompense affiché après une bonne réponse rapide à 6 × 7 ou 7 × 6. |
 | `js/avatar.js` | Avatar non genré, personnalisation, garde-robe et achats avec les points. |
 | `js/data/histoire-geographie.js` + `js/histoire-geographie.js` | Données et logique des mini-jeux Histori’Kids : frise, mots-clés, loterie des statuts et quiz. |
 | `js/*.js` | Logique distincte pour la navigation, les profils, fractions, dictées, fluence, badges et audio. |
+| `tests/fractions.test.js` | Tests unitaires automatisés du parcours Fractions & Décimaux, exécutés avec le module natif `node:test`. |
 
 Les progrès sont enregistrés localement dans le navigateur de chaque élève.
 
@@ -33,7 +37,13 @@ Les 26 fiches de fluence officielles de [Stylo Plume Blog](https://www.styloplum
 
 La page **Leçons** propose quinze activités originales de niveau CM1, réparties entre grammaire, conjugaison et lexique. Chaque notion propose désormais une série de dix questions et situations. Les scores sont conservés par profil et peuvent être copiés ou partagés depuis la galerie des badges.
 
-La rubrique Maths comprend également un module original de **géométrie** avec des exercices sur les périmètres, les angles, les figures, la symétrie et les aires. La galerie de progression conserve un historique quotidien sur sept jours, avec le temps réellement passé dans les jeux et le détail des activités réalisées.
+La rubrique Maths comprend désormais un parcours progressif **Fractions & Décimaux** en six niveaux. Il commence par les fractions simples et les décompositions, puis aborde la droite graduée, les fractions décimales, les fractions d’une quantité, les millièmes, les opérations sur les décimaux et les défis de fin de cycle. Chaque palier comporte cinq questions, des explications après réponse, un déblocage progressif et un aide-mémoire. Les bonnes réponses rapportent des points au profil principal, alimentent la statistique quotidienne `fractions` et le compteur de réussite des fractions. La géométrie reste accessible dans son propre sous-onglet, avec des exercices sur les périmètres, les angles, les figures, la symétrie et les aires.
+
+### Tests automatisés
+
+Les tests du parcours Fractions & Décimaux couvrent le catalogue des six niveaux, la forme des questions générées, l’unicité des options de QCM, le rendu des fractions, l’attribution des points, les statistiques quotidiennes, les séries de réussite et le déblocage des niveaux après un palier. Depuis la racine du projet, lancer `npm test` (ou directement `node --test tests/*.test.js`) pour les exécuter. Ils utilisent uniquement les outils natifs de Node.js et ne modifient pas les données de fluence.
+
+Le workflow GitHub Actions [`ci.yml`](.github/workflows/ci.yml) exécute automatiquement ces tests sur chaque `push` et chaque pull request, avec Node.js 22. Une modification qui fait échouer la suite apparaît directement dans l’onglet **Actions** du dépôt.
 
 La galerie des badges n’affiche pas de classement entre élèves. Les statistiques des sept derniers jours sont repliées par défaut et apparaissent seulement lorsque l’élève les demande.
 

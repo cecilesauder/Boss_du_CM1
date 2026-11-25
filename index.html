@@ -247,40 +247,177 @@
                 </div>
             </div>
 
-            <!-- ── Sous-vue : FRACTIONS ────────────────────────────── -->
+            <!-- ── Sous-vue : FRACTIONS & DÉCIMAUX ───────────────── -->
             <div id="maths-fractions" class="hidden space-y-5">
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-                    <h2 class="text-xl font-bold text-slate-800 font-heading mb-1">🍕 Quiz Fractions</h2>
-                    <p class="text-xs text-slate-500">Regarde la partie colorée et choisis la fraction qui correspond !</p>
+<section id="menuScreen" class="animate-pop">
+            <div class="bg-white/95 rounded-3xl shadow-xl p-6 sm:p-8 border-2 border-indigo-100 text-center">
+                <div class="inline-block px-4 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm mb-3">
+                    Parcours fractions et nombres décimaux
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 mb-2">Choisis ton étape d'entraînement</h2>
+                <p class="text-slate-600 mb-6 max-w-2xl mx-auto">Progresse du CM1 jusqu'à la 6ème selon les nouveaux attendus : fractions simples et décimales en CM1, fractions opérateurs et millièmes en CM2, multiplication par 0,1 / 0,5 et dix-millièmes en 6ème !</p>
+
+                <!-- Grille des 6 niveaux progressifs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left mb-6" id="levelsGrid">
+                    <!-- Généré dynamiquement par JS -->
                 </div>
 
-                <!-- Score fractions -->
-                <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
-                        <div id="frac-correct" class="text-2xl font-extrabold text-emerald-600">0</div>
-                        <div class="text-[10px] text-slate-400 font-bold">✅ Bonnes</div>
-                    </div>
-                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
-                        <div id="frac-wrong"   class="text-2xl font-extrabold text-rose-500">0</div>
-                        <div class="text-[10px] text-slate-400 font-bold">❌ Ratées</div>
-                    </div>
-                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
-                        <div id="frac-series"  class="text-2xl font-extrabold text-amber-600">0</div>
-                        <div class="text-[10px] text-slate-400 font-bold">🔥 Série</div>
-                    </div>
-                </div>
-
-                <!-- Zone de jeu -->
-                <div class="bg-white p-6 rounded-3xl shadow-lg border border-slate-200 text-center space-y-5">
-                    <p class="text-sm font-bold text-slate-500">Quelle fraction est coloriée ?</p>
-                    <div id="fraction-shape-container" class="flex justify-center items-center min-h-[160px]"></div>
-                    <div id="fraction-feedback" class="min-h-[2rem] text-sm font-bold flex items-center justify-center text-slate-400"></div>
-                    <div id="fraction-choices" class="grid grid-cols-2 gap-3"></div>
-                    <button id="btn-next-fraction" onclick="generateFractionQuestion()"
-                            class="hidden w-full bg-indigo-600 text-white font-bold py-3 rounded-xl transition active:scale-95">
-                        Question suivante ➡️
+                <!-- Bouton Mode Défi / Progression complète -->
+                <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="fractionAdventureStartProgressiveMode()" class="btn-game w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-display font-bold text-lg flex items-center justify-center gap-2">
+                        <span>🚀</span> Parcours Progressif Automatique
+                    </button>
+                    <button onclick="fractionAdventureOpenMemoModal()" class="btn-game w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-base flex items-center justify-center gap-2">
+                        <span>💡</span> Aide-Mémoire
                     </button>
                 </div>
+            </div>
+        </section>
+
+        <!-- ÉCRAN 2 : ZONE DE JEU -->
+        <section id="gameScreen" class="hidden">
+            <div class="bg-white/95 rounded-3xl shadow-xl p-5 sm:p-8 border-2 border-sky-100 relative overflow-hidden">
+
+                <!-- En-tête du niveau en cours -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100">
+                    <button onclick="switchMathsSubView('multiplications')" class="text-sm font-bold text-slate-500 hover:text-indigo-600 flex items-center gap-1 transition">
+                        ✕ Fermer
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <span id="levelBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-sky-100 text-sky-800">
+                            Niveau 1
+                        </span>
+                        <span id="modeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700 hidden">
+                            Mode Progressif
+                        </span>
+                    </div>
+
+                    <!-- Barre de progression de la série (5 questions par palier) -->
+                    <div class="flex items-center gap-1.5" id="stepDots">
+                        <!-- 5 points générés par JS -->
+                    </div>
+                </div>
+
+                <!-- Consigne de la question -->
+                <div class="text-center mb-6">
+                    <h3 id="questionPrompt" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                        Chargement de la question...
+                    </h3>
+                    <p id="questionSubPrompt" class="text-sm text-slate-500 mt-1"></p>
+                </div>
+
+                <!-- Support Visuel (SVG Pizza, Barre, Droite graduée ou Tableau) -->
+                <div id="visualContainer" class="flex justify-center items-center my-4 min-h-[150px] bg-slate-50/80 rounded-2xl p-4 border border-slate-200/70">
+                    <!-- Contenu visuel dynamique -->
+                </div>
+
+                <!-- Zone de réponse interactive (QCM, Saisie directe ou Curseur) -->
+                <div id="answerContainer" class="mt-6">
+                    <!-- Boutons ou champs de saisie générés dynamiquement -->
+                </div>
+
+                <!-- Zone de Feedback pédagogique -->
+                <div id="feedbackBox" class="hidden mt-6 p-4 rounded-2xl border-2 text-center animate-pop">
+                    <p id="feedbackTitle" class="font-display font-bold text-lg mb-1"></p>
+                    <p id="feedbackExplanation" class="text-sm sm:text-base"></p>
+                    <button id="nextBtn" onclick="fractionAdventureNextQuestion()" class="btn-game mt-4 px-8 py-3 rounded-xl font-display font-bold text-white bg-indigo-600 hover:bg-indigo-700">
+                        Question Suivante →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ÉCRAN 3 : BILAN DE FIN DE PALIER -->
+        <section id="summaryScreen" class="hidden animate-pop">
+            <div class="bg-white/95 rounded-3xl shadow-xl p-6 sm:p-10 border-2 border-emerald-200 text-center max-w-xl mx-auto">
+                <div id="summaryEmoji" class="text-6xl mb-3 animate-float">🏆</div>
+                <h2 id="summaryTitle" class="text-3xl font-bold text-slate-800 mb-2">Palier Réussi !</h2>
+                <p id="summaryText" class="text-slate-600 mb-6">Tu as terminé cette série d'exercices avec brio.</p>
+
+                <div class="bg-slate-50 rounded-2xl p-4 mb-6 flex justify-around border border-slate-200">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Bonnes réponses</p>
+                        <p id="summaryCorrect" class="text-2xl font-extrabold text-emerald-600">5 / 5</p>
+                    </div>
+                    <div class="border-l border-slate-200"></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Points gagnés</p>
+                        <p id="summaryPoints" class="text-2xl font-extrabold text-amber-500">+150</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button id="btnNextLevel" onclick="fractionAdventureContinueNextLevel()" class="btn-game px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg">
+                        Niveau Suivant 🚀
+                    </button>
+                    <button onclick="fractionAdventureRestartCurrentLevel()" class="btn-game px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold">
+                        Rejouer ce niveau
+                    </button>
+                    <button onclick="fractionAdventureShowMenu()" class="btn-game px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold">
+                        Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+    <!-- MODALE AIDE-MÉMOIRE CYCLE 3 -->
+    <div id="memoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto animate-pop">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-2xl font-bold text-indigo-700 flex items-center gap-2">
+                    <span>💡</span> L'Aide-Mémoire du Cycle 3
+                </h3>
+                <button onclick="fractionAdventureCloseMemoModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-slate-700">
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100">
+                    <h4 class="font-bold text-sky-900 mb-1">1. Lire une fraction</h4>
+                    <p>Dans la fraction <span class="fraction text-sky-700"><span class="fraction-num">3</span><span class="fraction-den">4</span></span> : le <strong>4</strong> (dénominateur) indique en combien de parts égales on partage l'unité. Le <strong>3</strong> (numérateur) indique combien de parts on prend.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                    <h4 class="font-bold text-emerald-900 mb-1">2. Fractions usuelles à connaître par cœur</h4>
+                    <ul class="grid grid-cols-2 gap-2 mt-2 font-semibold text-emerald-800">
+                        <li>• <span class="fraction"><span class="fraction-num">1</span><span class="fraction-den">2</span></span> (un demi) = 0,5</li>
+                        <li>• <span class="fraction"><span class="fraction-num">1</span><span class="fraction-den">4</span></span> (un quart) = 0,25</li>
+                        <li>• <span class="fraction"><span class="fraction-num">3</span><span class="fraction-den">4</span></span> (trois quarts) = 0,75</li>
+                        <li>• <span class="fraction"><span class="fraction-num">1</span><span class="fraction-den">10</span></span> (un dixième) = 0,1</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+                    <h4 class="font-bold text-amber-900 mb-1">3. Passer de la fraction décimale au nombre à virgule</h4>
+                    <p>La virgule sépare la <strong>partie entière</strong> (les unités) de la <strong>partie décimale</strong> :</p>
+                    <div class="mt-2 bg-white p-3 rounded-xl border border-amber-200 text-center font-bold">
+                        2 + <span class="fraction text-indigo-600"><span class="fraction-num">4</span><span class="fraction-den">10</span></span> + <span class="fraction text-pink-600"><span class="fraction-num">7</span><span class="fraction-den">100</span></span> + <span class="fraction text-teal-600"><span class="fraction-num">3</span><span class="fraction-den">1000</span></span> = <span class="text-xl">2,<span class="text-indigo-600">4</span><span class="text-pink-600">7</span><span class="text-teal-600">3</span></span>
+                    </div>
+                    <p class="text-xs text-amber-800 mt-2">⚠️ Attention : <span class="fraction"><span class="fraction-num">5</span><span class="fraction-den">100</span></span> = 0,05 et <span class="fraction"><span class="fraction-num">5</span><span class="fraction-den">1000</span></span> = 0,005 !</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
+                    <h4 class="font-bold text-purple-900 mb-1">4. Nouveautés CM2 & 6ème : Fraction d'une quantité & Calculs</h4>
+                    <ul class="space-y-1 mt-1 text-purple-800 font-semibold">
+                        <li>• Prendre les <span class="fraction"><span class="fraction-num">2</span><span class="fraction-den">3</span></span> de 12 € : on partage 12 en 3 (= 4 €) puis on prend 2 parts (= 8 €).</li>
+                        <li>• Multiplier par <strong>0,1</strong> revient à diviser par 10 (décaler d'un rang vers la droite).</li>
+                        <li>• Multiplier par <strong>0,5</strong> revient à prendre la moitié (diviser par 2).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="fractionAdventureCloseMemoModal()" class="btn-game px-8 py-3 rounded-xl bg-indigo-600 text-white font-display font-bold">
+                    J'ai compris !
+                </button>
+            </div>
+        </div>
+    </div>
+
             </div>
             <div id="maths-geometry" class="hidden space-y-5">
                 <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
